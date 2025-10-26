@@ -49,12 +49,17 @@
         <!-- O‘ng tarafdagi kartalar -->
         <div class="col-md-8">
             <div class="row">
-                {% for i in pro %}
+                {% for i in products %}
                 <div class="col-md-6 mb-4">
                     <div class="card shadow-sm border-0 h-100">
-                        <img src="https://picsum.photos/400/250?random={{ forloop.counter }}" class="card-img-top rounded-top" alt="Category Image">
+                        {% if i.image %}
+                        <img src="{{ i.image.url }}" class="card-img-top rounded-top" alt="">
+                        {% else %}
+                        <img src="https://via.placeholder.com/400x250?text=No+Image" class="card-img-top rounded-top" alt="">
+                        {% endif %}
+
                         <div class="card-body">
-                            <h5 class="card-title text-primary">{{ i.product }}</h5>
+                            <h5 class="card-title text-primary">{{ i.product_name }}</h5>
                             <p class="card-text text-muted">{{ i.unit_price }}</p>
                             <p class="card-text text-muted">{{ i.discounted }}</p>
                             <a href="#" class="btn btn-outline-primary w-100">View Details</a>
